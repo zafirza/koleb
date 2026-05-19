@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>1PAGE Website</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 50px;
+  background:#2c4d7a;
+  color:white;
+  position:fixed;
+  width:100%;
+  z-index:1000;
+}
+
+nav a{
+  margin:0 10px;
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085') no-repeat center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.overlay{
+  background:rgba(0,0,0,0.5);
+  padding:40px;
+  text-align:center;
+  color:white;
+  border-radius:10px;
+}
+
+.overlay h1{
+  font-size:40px;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:15px;
+  padding:10px 20px;
+  background:white;
+  color:black;
+  text-decoration:none;
+  border-radius:20px;
+}
+
+/* ABOUT */
+.about{
+  padding:80px 20px;
+  text-align:center;
+}
+
+.about button{
+  margin-top:10px;
+  padding:8px 15px;
+}
+
+/* FEATURES */
+.features{
+  display:flex;
+}
+
+.box{
+  flex:1;
+  padding:40px;
+  text-align:center;
+  background:#4f6fa5;
+  color:white;
+}
+
+.dark{
+  background:#222;
+}
+
+/* SERVICES */
+.services{
+  padding:80px 20px;
+  text-align:center;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+
+.grid div{
+  padding:20px;
+  background:#eee;
+}
+
+/* STATS */
+.stats{
+  display:flex;
+  justify-content:space-around;
+  padding:40px;
+  background:#4f6fa5;
+  color:white;
+  text-align:center;
+}
+
+.stats span{
+  display:block;
+  font-size:12px;
+}
+
+/* PORTFOLIO */
+.portfolio{
+  padding:80px 20px;
+  text-align:center;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:10px;
+}
+
+/* CONTACT */
+.contact{
+  padding:80px;
+  text-align:center;
+  background:#222;
+  color:white;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .features, .stats{
+    flex-direction:column;
+  }
+
+  .grid, .gallery{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>1PAGE</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="overlay">
+    <h1>Game Development</h1>
+    <p>Lorem Ipsum is simply dummy text</p>
+    <a href="#about" class="btn">GET STARTED</a>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <h2>Welcome To Our Website</h2>
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+  <button>Read More</button>
+</section>
+
+<section class="features">
+  <div class="box">Our Story</div>
+  <div class="box dark">Our Mission</div>
+  <div class="box">Our Vision</div>
+</section>
+
+<section id="services" class="services">
+  <h2>Our Services</h2>
+  <div class="grid">
+    <div>Web Design</div>
+    <div>Web Development</div>
+    <div>Theme Development</div>
+    <div>Game Development</div>
+    <div>Apps Development</div>
+    <div>Desktop App</div>
+  </div>
+</section>
+
+<section class="stats">
+  <div>12+<span>Years Experience</span></div>
+  <div>999+<span>Projects</span></div>
+  <div>480+<span>Clients</span></div>
+  <div>15+<span>Awards</span></div>
+</section>
+
+<section id="portfolio" class="portfolio">
+  <h2>Our Portfolio</h2>
+  <div class="gallery">
+    <img src="https://picsum.photos/300/200?1">
+    <img src="https://picsum.photos/300/200?2">
+    <img src="https://picsum.photos/300/200?3">
+    <img src="https://picsum.photos/300/200?4">
+    <img src="https://picsum.photos/300/200?5">
+    <img src="https://picsum.photos/300/200?6">
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <p>Email: example@gmail.com</p>
+</section>
+
+</body>
+</html>

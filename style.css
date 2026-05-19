@@ -1,0 +1,362 @@
+:root {
+  scroll-behavior: smooth;
+}
+
+ body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+header {
+  background-color:#196c85;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+}
+
+h1{
+  text-align: center;
+  color:#f0f3f7;
+  font-size: 10em;
+}
+h5{
+  text-align:center ;
+  color:#f0f3f7;
+  font-size: 5em;
+}
+
+header h3 {
+  font-size: 30px;
+  margin: 0;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  background:
+    linear-gradient(rgba(13, 68, 91, 0.8), rgba(103, 177, 208, 0.8)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwwOxiMPrV6q-m8omZDvR2aOHLE4uUeOSJJ60kkbpFbg&s=10") center/cover no-repeat;
+  color: white;
+  text-align: left;
+  padding: 100px 20px;
+}
+.Tentang {
+  background-color: #41afd1;
+  text-align: center;
+  padding: 50px 20px;
+}
+.Tentang h3 {
+  display:block;
+  background-color: #196c85;
+  color: white;
+  padding: 10px 30px;
+  border-radius: 3px;
+  margin-bottom: 40px;
+  font-size: 1.5em;
+}
+.Tentang p{
+  font-size:2em;
+  text-align: left;
+  color: white;
+}
+.analisis {
+  background-color: #41afd1;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.analisis h2 {
+  display:block;
+  background-color: #196c85;
+  color: white;
+  padding: 10px 30px;
+  border-radius: 3px;
+  margin-bottom: 40px;
+  font-size: 1.5em;
+}
+
+.analisis-container {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.analisis-card {
+  background-color: #196c85;
+  width: 300px;
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.analisis-card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+.analisis-card h3 {
+  color: white;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .produk-card {
+    width: 150px;
+  }
+
+  .analisis-kami h2 {
+    font-size: 1.2em;
+    padding: 8px 20px;
+  }
+}
+.produk-kami {
+  background-color: #41afd1;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.produk-kami h2 {
+  display:block;
+  background-color: #196c85;
+  color: white;
+  padding: 10px 30px;
+  border-radius: 5px;
+  margin-bottom: 40px;
+  font-size: 1.5em;
+}
+
+.produk-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap:53px;
+}
+
+.produk-card{
+  background-color:#196c85;
+  width: 230px;
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.produk-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.produk-card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+.produk-card h3 {
+  color: white;
+  font-size: 1em;
+  line-height: 1.4;
+}
+  .produk-kami h2 {
+    font-size: 1.2em;
+    padding: 8px 20px;
+  }
+
+/*kontak section*/
+  .kontak {
+    background: linear-gradient(to bottom right,#4f95b3,#55aed4 , #52B5E2);
+    padding: 50px 20px;
+    text-align: center;
+    margin-top: 50px;
+  }
+
+  .kontak h1{
+    font-size: 28px;
+    color: black;
+    margin-bottom: 9px;
+  }
+
+  .kontak p{
+    font-size: 16px;
+    color: black;
+    margin-bottom: 5px;
+  }
+
+  .form-kontak{
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .form-kontak input,
+  .form-kontak textarea{
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+ }
+
+ .form-kontak input:focus ,
+ .form-kontak  textarea:focus{
+   outline: none;
+   border-color: #30b041;
+   box-shadow: 0 0 5px rgba(48 ,176 ,65 , 0.5);
+}
+
+ .form-kontak button {
+   background-color: #196c85;
+   color: white;
+   padding: 12px;
+   border: none;
+   border-radius:8px;
+   font-size: 16px;
+   cursor: pointer;
+   font-weight: bold;
+   transition: background 0.3s;
+ }
+
+ .form-kontak button:hover{
+   background-color: black;
+ }
+.Anggota{
+  background-color:#41afd1 ;
+  text-align: center;
+  padding: 40px 10px;
+}
+
+.Anggota h2 {
+  display:block;
+  background-color: #196c85;
+  color: white;
+  padding: 10px 30px;
+  border-radius: 3px;
+  margin-bottom: 40px;
+  font-size: 1.5em;
+}
+
+.Anggota-container {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.Anggota-card {
+  background-color: #196c85;
+  width: 200px;
+  border-radius: 90px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.Anggota-card img {
+  width: 100%;
+  border-radius: 60px;
+  margin-bottom: 20px;
+}
+
+.Anggota-card h3 {
+  color: white;
+  font-size: 1em;
+  line-height: 1.2;
+}
+
+.footer {
+  margin: 10;
+  color: #fff;
+  padding: 30px 50px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color:#196c85 ;
+  padding: 20px;
+  gap: 20px;
+}
+
+.footer-logos img {
+  height: 70px;
+  margin-right: 10px;
+}
+
+.footer-column {
+  min-width: 180px;
+}
+
+.footer-column h4 {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column li {
+  margin: 4px 0;
+}
+
+.footer-column a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  background: #196c85;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  margin-top: 0px;
+  font-size: 12px;
+  opacity: 0.9;
+  padding: 10px 0;
+}

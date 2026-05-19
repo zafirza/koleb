@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NOIR — Fashion & Apparel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+/* ==============================
+   ROOT & RESET
+============================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --black: #0a0a0a;
+  --off-black: #111111;
+  --dark: #1a1a1a;
+  --mid: #2a2a2a;
+  --border: rgba(255,255,255,0.08);
+  --white: #f5f0eb;
+  --cream: #e8e0d5;
+  --accent: #c9a96e;
+  --accent-light: #e0c99a;
+  --text: #f5f0eb;
+  --muted: #888880;
+  --radius: 4px;
+  --transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.6rem;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ==============================
+   CUSTOM CURSOR
+============================== */
+.cursor {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+
+.cursor-follower {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201, 169, 110, 0.5);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+}
+
+/* ==============================
+   HEADER
+============================== */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 2.4rem 6%;
+  transition: background 0.5s ease, padding 0.5s ease;
+}
+
+.header.scrolled {
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 1.6rem 6%;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  letter-spacing: 0.3em;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.logo:hover { color: var(--accent); }
+
+.navbar { display: flex; gap: 4rem; }
+
+.navbar a {
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+.navbar a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+.navbar a:hover { color: var(--white); }
+.navbar a:hover::after { width: 100%; }
+
+.header-cta {
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--accent);
+  padding: 1rem 2.4rem;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: background 0.3s, transform 0.3s;
+}
+.header-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+/* ==============================
+   HERO
+============================== */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  position: relative;
+  padding: 0 6%;
+  padding-top: 100px;
+  max-width: 1400px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-around;
+}
+.hero-lines span {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: rgba(255,255,255,0.03);
+}
+
+.hero-label {
+  font-size: 1.1rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2.4rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 3rem;
+}
+
+.hero-title .line {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(6rem, 9vw, 12rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  display: block;
+  opacity: 0;
+  transform: translateY(60px);
+  animation: slideUp 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+.hero-title .line:nth-child(1) { animation-delay: 0.3s; }
+.hero-title .line:nth-child(2) { animation-delay: 0.5s; }
+.hero-title .line:nth-child(3) { animation-delay: 0.7s; }
+
+.hero-title .italic {
+  font-style: italic;
+  color: var(--accent);
+  font-size: clamp(4rem, 6vw, 8rem);
+  padding-left: 4rem;
+}
+
+.hero-sub {
+  font-size: 1.5rem;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 480px;
+  margin-bottom: 4rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.2s forwards;
+}
+
+.hero-side {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-left: 6rem;
+}
+
+.hero-img-frame {
+  position: relative;
+  width: 400px;
+  height: 560px;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 0.8s forwards;
+}
+
+.hero-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-inner {
+  text-align: center;
+  color: var(--muted);
+}
+.placeholder-inner i { font-size: 6rem; display: block; margin-bottom: 1rem; }
+.placeholder-inner p { font-size: 1.3rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.hero-badge {
+  position: absolute;
+  bottom: -20px; left: -30px;
+  background: var(--accent);
+  color: var(--black);
+  padding: 1.6rem 2rem;
+  font-size: 1.2rem;
+  text-align: center;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  border-radius: var(--radius);
+}
+.hero-badge strong {
+  font-size: 2.2rem;
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 4rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.5s forwards;
+}
+.hero-scroll span {
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+.btn-primary {
+  display: inline-block;
+  padding: 1.4rem 3.6rem;
+  background: var(--accent);
+  color: var(--black);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.btn-primary:hover {
+  background: var(--accent-light);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(201, 169, 110, 0.3);
+}
+
+.btn-ghost {
+  display: inline-block;
+  padding: 1.4rem 3.6rem;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* ==============================
+   MARQUEE
+============================== */
+.marquee-wrap {
+  overflow: hidden;
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.6rem 0;
+}
+.marquee-track {
+  display: flex;
+  gap: 3rem;
+  width: max-content;
+  animation: marquee 18s linear infinite;
+}
+.marquee-track span {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.marquee-track span:nth-child(even) { color: var(--accent); }
+
+/* ==============================
+   SECTION COMMON
+============================== */
+.section-label {
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4rem, 6vw, 7rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 3rem;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+
+/* ==============================
+   ABOUT
+============================== */
+.about {
+  padding: 14rem 6%;
+  background: var(--off-black);
+  border-top: 1px solid var(--border);
+}
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10rem;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.about-img-col { display: flex; flex-direction: column; gap: 3rem; }
+.about-img-box {
+  position: relative;
+  aspect-ratio: 3/4;
+  max-width: 420px;
+}
+.about-img-box .img-placeholder {
+  width: 100%; height: 100%;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  gap: 1rem;
+}
+.about-img-box .img-placeholder i { font-size: 5rem; }
+.about-img-box .img-placeholder p { font-size: 1.3rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.about-tag {
+  position: absolute;
+  top: -15px; right: -15px;
+  background: var(--accent);
+  color: var(--black);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+  padding: 1rem 1.6rem;
+  border-radius: var(--radius);
+}
+.about-stat-row { display: flex; gap: 3rem; }
+.stat { display: flex; flex-direction: column; gap: 0.4rem; }
+.stat strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.6rem;
+  font-weight: 300;
+  color: var(--white);
+}
+.stat span { font-size: 1.2rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.about-desc { font-size: 1.6rem; line-height: 1.9; color: var(--muted); margin-bottom: 2rem; }
+
+/* ==============================
+   COLLECTION
+============================== */
+.collection { padding: 14rem 6%; background: var(--black); }
+.collection-header { text-align: center; max-width: 1400px; margin: 0 auto 8rem; }
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.product-card {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.23,1,0.32,1);
+}
+.product-card.visible { opacity: 1; transform: translateY(0); }
+
+.product-img {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  margin-bottom: 1.8rem;
+}
+.product-img .img-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  gap: 1rem;
+  transition: transform 0.6s ease;
+}
+.product-img .img-placeholder i { font-size: 4rem; }
+.product-img .img-placeholder p { font-size: 1.2rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.product-card:hover .product-img .img-placeholder { transform: scale(1.04); }
+
+.product-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,10,0.7);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 3rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.product-card:hover .product-overlay { opacity: 1; }
+
+.overlay-btn {
+  display: inline-block;
+  padding: 1.2rem 2.8rem;
+  background: var(--accent);
+  color: var(--black);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transform: translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), background 0.3s;
+}
+.product-card:hover .overlay-btn { transform: translateY(0); }
+.overlay-btn:hover { background: var(--accent-light); }
+
+.product-badge {
+  position: absolute;
+  top: 1.4rem; left: 1.4rem;
+  background: var(--accent);
+  color: var(--black);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 2px;
+}
+.product-badge.new { background: var(--white); }
+
+.product-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+.product-info p { font-size: 1.3rem; color: var(--muted); margin-bottom: 1rem; }
+.product-price { display: flex; align-items: center; gap: 1rem; }
+.product-price strong { font-size: 1.7rem; font-weight: 500; color: var(--accent); }
+.old-price { font-size: 1.3rem; color: var(--muted); text-decoration: line-through; }
+
+/* ==============================
+   TESTIMONIALS
+============================== */
+.testimonials {
+  padding: 14rem 6%;
+  background: var(--off-black);
+  border-top: 1px solid var(--border);
+}
+.testi-header { text-align: center; max-width: 1400px; margin: 0 auto 8rem; }
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.testi-card {
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.23,1,0.32,1), border-color 0.3s;
+}
+.testi-card.visible { opacity: 1; transform: translateY(0); }
+.testi-card:hover { border-color: rgba(201,169,110,0.3); }
+.testi-stars { color: var(--accent); font-size: 1.6rem; letter-spacing: 0.2em; margin-bottom: 2rem; }
+.testi-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--cream);
+  margin-bottom: 3rem;
+}
+.testi-author { display: flex; align-items: center; gap: 1.4rem; }
+.testi-avatar {
+  width: 44px; height: 44px;
+  background: var(--accent);
+  color: var(--black);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+.testi-author strong { display: block; font-size: 1.4rem; color: var(--white); }
+.testi-author span { font-size: 1.2rem; color: var(--muted); }
+
+/* ==============================
+   FOOTER
+============================== */
+.footer { background: var(--black); border-top: 1px solid var(--border); }
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr 2fr;
+  gap: 6rem;
+  padding: 8rem 6%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  letter-spacing: 0.3em;
+  color: var(--white);
+  margin-bottom: 1.4rem;
+}
+.footer-brand p { font-size: 1.5rem; line-height: 1.8; color: var(--muted); margin-bottom: 2.4rem; }
+.footer-socials { display: flex; gap: 1.2rem; }
+.footer-socials a {
+  width: 40px; height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 1.6rem;
+  text-decoration: none;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+.footer-socials a:hover { border-color: var(--accent); color: var(--black); background: var(--accent); }
+
+.footer-links h4, .footer-contact h4, .footer-newsletter h4 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+.footer-links { display: flex; flex-direction: column; gap: 1.2rem; }
+.footer-links a { font-size: 1.5rem; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-contact p {
+  font-size: 1.4rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.footer-contact i { color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+.footer-newsletter p { font-size: 1.4rem; color: var(--muted); line-height: 1.7; margin-bottom: 2rem; }
+.newsletter-form {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.newsletter-form input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 1.2rem 1.6rem;
+  font-size: 1.4rem;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+.newsletter-form input::placeholder { color: var(--muted); }
+.newsletter-form button {
+  background: var(--accent);
+  border: none;
+  padding: 1.2rem 2rem;
+  color: var(--black);
+  font-size: 1.8rem;
+  cursor: none;
+  transition: background 0.3s;
+}
+.newsletter-form button:hover { background: var(--accent-light); }
+.footer-bottom { border-top: 1px solid var(--border); padding: 2.4rem 6%; text-align: center; }
+.footer-bottom p { font-size: 1.3rem; color: var(--muted); letter-spacing: 0.05em; }
+
+/* ==============================
+   KEYFRAMES
+============================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.4; transform: scaleY(0.7); }
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: 1fr; padding-top: 120px; }
+  .hero-side { display: none; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  html { font-size: 55%; }
+  .about-inner { grid-template-columns: 1fr; gap: 6rem; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .navbar { display: none; }
+  .footer-top { grid-template-columns: 1fr; gap: 4rem; }
+}
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#" class="logo">NOIR</a>
+      <nav class="navbar">
+        <a href="#about">About</a>
+        <a href="#collection">Collection</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#footer">Contact</a>
+      </nav>
+      <a href="#collection" class="header-cta">Shop Now</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-lines">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-label">Kelompok 2 · Fashion & Apparel</p>
+      <h1 class="hero-title">
+        <span class="line">WEAR</span>
+        <em class="line italic">THE</em>
+        <span class="line">SILENCE</span>
+      </h1>
+      <p class="hero-sub">Koleksi premium yang berbicara tanpa kata — dirancang untuk mereka yang memahami keanggunan sejati.</p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn-primary">Lihat Koleksi</a>
+        <a href="#about" class="btn-ghost">Tentang Kami</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-img-frame">
+        <div class="hero-img-placeholder">
+          <div class="placeholder-inner">
+            <i class="bi bi-person-standing"></i>
+            <p>Foto Model</p>
+          </div>
+        </div>
+        <div class="hero-badge">New Season<br/><strong>2026</strong></div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>FASHION</span><span>·</span>
+      <span>ELEGANCE</span><span>·</span>
+      <span>MINIMAL</span><span>·</span>
+      <span>NOIR</span><span>·</span>
+      <span>STYLE</span><span>·</span>
+      <span>PREMIUM</span><span>·</span>
+      <span>FASHION</span><span>·</span>
+      <span>ELEGANCE</span><span>·</span>
+      <span>MINIMAL</span><span>·</span>
+      <span>NOIR</span><span>·</span>
+      <span>STYLE</span><span>·</span>
+      <span>PREMIUM</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-img-col">
+        <div class="about-img-box">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2TvqTxWdI-vJ5WWLhTBv33L0_ir5p8s1PnNpi665Exw&s=10">
+            <i class="bi bi-image"></i>
+            <p>Brand Photo</p>
+          </div>
+          <div class="about-tag">EST. 2026</div>
+        </div>
+        <div class="about-stat-row">
+          <div class="stat"><strong>500+</strong><span>Produk</span></div>
+          <div class="stat"><strong>12K+</strong><span>Pelanggan</span></div>
+          <div class="stat"><strong>4.9★</strong><span>Rating</span></div>
+        </div>
+      </div>
+      <div class="about-text-col">
+        <p class="section-label">About the Brand</p>
+        <h2 class="section-title">Keanggunan<br/><em>yang Abadi</em></h2>
+        <p class="about-desc">NOIR lahir dari keyakinan bahwa fashion sejati bukan tentang tren — melainkan tentang identitas. Kami merancang setiap busana dengan filosofi less is more: potongan presisi, bahan premium, dan detail yang tak terlihat namun terasa.</p>
+        <p class="about-desc">Setiap koleksi kami adalah pernyataan diam yang berbicara keras di setiap ruangan.</p>
+        <a href="#collection" class="btn-primary">Jelajahi Koleksi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="collection" id="collection">
+    <div class="collection-header">
+      <p class="section-label">Product Gallery</p>
+      <h2 class="section-title">Koleksi <em>Unggulan</em></h2>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card" data-delay="0">
+        <div class="product-img">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv_BTQsaymLjzd_kmC4apYoRxyfITRqRlCx-qtiM7ZdA&s"><i class="bi bi-bag"></i><p>Foto Produk 1</p></div>
+          <div class="product-overlay"><a href="#" class="overlay-btn">Beli Sekarang</a></div>
+          <span class="product-badge">Best Seller</span>
+        </div>
+        <div class="product-info">
+          <h3>Noir Structured Blazer</h3>
+          <p>Potongan boxy premium, bahan wool blend</p>
+          <div class="product-price"><strong>Rp 899.000</strong><span class="old-price">Rp 1.200.000</span></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-delay="1">
+        <div class="product-img">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYtQxhEmzJ66PdqPuG_7oOTIKjI7f-cHrZiOsZ1SrcNw&s=10"><i class="bi bi-bag"></i><p>Foto Produk 2</p></div>
+          <div class="product-overlay"><a href="#" class="overlay-btn">Beli Sekarang</a></div>
+          <span class="product-badge new">New</span>
+        </div>
+        <div class="product-info">
+          <h3>Monochrome Wide Pants</h3>
+          <p>High-waist, bahan crepe anti-kusut</p>
+          <div class="product-price"><strong>Rp 549.000</strong></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-delay="2">
+        <div class="product-img">
+          <img src="data:image/jpeg;base64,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"><i class="bi bi-bag"></i><p>Foto Produk 3</p></div>
+          <div class="product-overlay"><a href="#" class="overlay-btn">Beli Sekarang</a></div>
+        </div>
+        <div class="product-info">
+          <h3>Silk Evening Dress</h3>
+          <p>Cut slip dress, satin matte premium</p>
+          <div class="product-price"><strong>Rp 1.150.000</strong></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-delay="3">
+        <div class="product-img">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvq5RQuhSeKF0il1CCQC0hOKTlb2MU4RmRajq_odGUKg&s=10"><i class="bi bi-bag"></i><p>Foto Produk 4</p></div>
+          <div class="product-overlay"><a href="#" class="overlay-btn">Beli Sekarang</a></div>
+          <span class="product-badge">Limited</span>
+        </div>
+        <div class="product-info">
+          <h3>Tailored Trench Coat</h3>
+          <p>Double-breasted, bahan gabardine Italia</p>
+          <div class="product-price"><strong>Rp 1.499.000</strong><span class="old-price">Rp 1.800.000</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="testi-header">
+      <p class="section-label">Testimonials</p>
+      <h2 class="section-title">Kata <em>Mereka</em></h2>
+    </div>
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Blazer-nya luar biasa. Potongannya sempurna, bahannya mewah, dan saya mendapat banyak pujian di kantor. Definitely repurchase!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div><strong>Anisa R.</strong><span>Jakarta · Verified Buyer</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Akhirnya brand lokal yang benar-benar paham konsep minimal dan elegan. Wide pants-nya nyaman dipakai seharian, tidak panas sama sekali."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div><strong>Maya S.</strong><span>Bandung · Verified Buyer</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Trench coat-nya worth every penny. Kualitasnya setara brand internasional tapi harga jauh lebih terjangkau. NOIR is my new favorite!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">D</div>
+          <div><strong>Dinda K.</strong><span>Surabaya · Verified Buyer</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2 class="footer-logo">NOIR</h2>
+        <p>Fashion yang berbicara<br/>tanpa kata.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-tiktok"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Menu</h4>
+        <a href="#about">About</a>
+        <a href="#collection">Collection</a>
+        <a href="#testimonials">Reviews</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Kontak</h4>
+        <p><i class="bi bi-geo-alt"></i> Jl. Mode Elegan No. 12, Jakarta</p>
+        <p><i class="bi bi-telephone"></i> +62 812-3456-7890</p>
+        <p><i class="bi bi-envelope"></i> hello@noir-fashion.id</p>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Dapatkan info koleksi terbaru langsung di inbox kamu.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Email kamu..."/>
+          <button>→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NOIR Fashion. Kelompok 2 · PPLG · All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ===== CUSTOM CURSOR =====
+  const cursor = document.querySelector('.cursor');
+  const follower = document.querySelector('.cursor-follower');
+
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+    setTimeout(() => {
+      follower.style.left = e.clientX + 'px';
+      follower.style.top  = e.clientY + 'px';
+    }, 80);
+  });
+
+  document.querySelectorAll('a, button, .product-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+      follower.style.transform = 'translate(-50%,-50%) scale(1.5)';
+      follower.style.borderColor = 'rgba(201,169,110,0.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      follower.style.transform = 'translate(-50%,-50%) scale(1)';
+      follower.style.borderColor = 'rgba(201,169,110,0.5)';
+    });
+  });
+
+  // ===== HEADER SCROLL =====
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ===== REVEAL ON SCROLL =====
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.getAttribute('data-delay') || 0;
+        setTimeout(() => entry.target.classList.add('visible'), delay * 150);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.product-card').forEach(card => revealObserver.observe(card));
+
+  document.querySelectorAll('.testi-card').forEach((card, i) => {
+    card.setAttribute('data-delay', i);
+    revealObserver.observe(card);
+  });
+
+  // ===== SECTION TEXT REVEAL =====
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.section-label, .section-title, .about-desc, .btn-primary, .about-stat-row').forEach((el, i) => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(30px)';
+          setTimeout(() => {
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s cubic-bezier(0.23,1,0.32,1)';
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+          }, i * 120);
+        });
+        sectionObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.about-text-col, .collection-header, .testi-header').forEach(el => {
+    sectionObserver.observe(el);
+  });
+
+  // ===== TILT 3D PRODUCT CARD =====
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const rotX = ((e.clientY - rect.top  - rect.height/2) / (rect.height/2)) * -5;
+      const rotY = ((e.clientX - rect.left - rect.width/2)  / (rect.width/2))  *  5;
+      card.style.transition = 'transform 0.15s ease';
+      card.style.transform = `translateY(-6px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.6s cubic-bezier(0.23,1,0.32,1)';
+      card.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
+    });
+  });
+
+  // ===== NEWSLETTER =====
+  const btn = document.querySelector('.newsletter-form button');
+  const inp = document.querySelector('.newsletter-form input');
+  if (btn && inp) {
+    btn.addEventListener('click', () => {
+      if (inp.value.includes('@')) {
+        btn.textContent = '✓';
+        btn.style.background = '#4ade80';
+        inp.value = 'Terima kasih!';
+        inp.disabled = true;
+        setTimeout(() => {
+          btn.textContent = '→';
+          btn.style.background = '';
+          inp.value = '';
+          inp.disabled = false;
+        }, 3000);
+      } else {
+        inp.style.outline = '1px solid red';
+        setTimeout(() => inp.style.outline = '', 1000);
+      }
+    });
+  }
+
+});
+  </script>
+</body>
+</html>

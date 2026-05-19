@@ -1,0 +1,90 @@
+
+
+.skill-section {
+  background-color: #0a234f;
+  padding: 50px 30px;
+  border-radius: 25px 25px 0 0;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.skill-section h2 {
+  font-size: 2.8rem;
+  margin-bottom: 40px;
+  font-weight: 600;
+}
+
+.skills-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 140px;
+}
+
+.skill p {
+  margin-top: 14px;
+  color: #33ccff;
+  font-weight: 700;
+}
+
+
+
+/* Animations */
+
+@keyframes blobMove {
+  0%, 100% {
+    border-radius: 45% 55% 65% 35% / 40% 55% 45% 60%;
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    border-radius: 55% 45% 35% 65% / 60% 45% 55% 40%;
+    transform: translate(10px, 10px) scale(1.1);
+  }
+}
+
+@keyframes fadeInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 720px) {
+  .home-section {
+    flex-direction: column;
+  }
+  .intro-text {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .about-content {
+    flex-direction: column;
+  }
+
+  .input-group {
+    fle
